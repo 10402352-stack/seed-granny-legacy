@@ -121,7 +121,7 @@
       100% { background-position: 0 100px; }
     }
 
-    /* PANTALLA DE INICIO DE SESIÓN / REGISTRO */
+    /* PANTALLA PARA PONER NOMBRE */
     .auth-overlay {
       position: fixed;
       inset: 0;
@@ -169,33 +169,6 @@
       margin-bottom: 1.5rem;
     }
 
-    .auth-tabs {
-      display: flex;
-      background: #0a0a0e;
-      border-radius: 8px;
-      padding: 0.25rem;
-      margin-bottom: 1.25rem;
-      border: 1px solid #262632;
-    }
-
-    .auth-tab {
-      flex: 1;
-      padding: 0.6rem;
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      border-radius: 6px;
-      transition: all 0.2s;
-    }
-
-    .auth-tab.active {
-      background: var(--blood);
-      color: #ffffff;
-    }
-
     .auth-form {
       display: flex;
       flex-direction: column;
@@ -204,27 +177,29 @@
     }
 
     .auth-form label {
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: var(--muted);
-      margin-bottom: 0.25rem;
+      color: #ececf1;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
       display: block;
     }
 
     .auth-form input {
       width: 100%;
-      padding: 0.75rem 0.95rem;
+      padding: 0.8rem 0.95rem;
       border-radius: 8px;
       border: 1px solid #323242;
       background: #0a0a0e;
       color: #ffffff;
-      font-size: 0.98rem;
+      font-size: 1rem;
       outline: none;
     }
 
     .auth-form input:focus {
       border-color: var(--blood-bright);
+      box-shadow: 0 0 12px rgba(255, 42, 42, 0.25);
     }
 
     .auth-btn {
@@ -256,7 +231,7 @@
 
     .guest-link {
       display: inline-block;
-      margin-top: 0.85rem;
+      margin-top: 0.5rem;
       font-size: 0.82rem;
       color: var(--muted);
       background: none;
@@ -617,7 +592,7 @@
       transform: translateY(-2px);
     }
 
-    /* SECCIÓN TUTORIAL DE FUNCIONES (DEBAJO DEL BOTÓN DEL JUEGO) */
+    /* SECCIÓN TUTORIAL DE FUNCIONES */
     .tutorial-section {
       max-width: 1120px;
       margin: 0 auto 2.5rem;
@@ -971,27 +946,25 @@
 </head>
 <body>
 
-  <!-- VENTANA DE INICIO DE SESIÓN / REGISTRO -->
+  <!-- VENTANA PARA PONER NOMBRE -->
   <div class="auth-overlay" id="authOverlay">
     <div class="auth-box">
       <h2 class="auth-title">Granny: <span>Legacy</span></h2>
-      <p class="auth-subtitle">Inicia sesión o crea tu cuenta para entrar al archivo de seeds</p>
+      <p class="auth-subtitle">Escribe cualquier nombre para entrar al archivo de seeds</p>
 
-      <div class="auth-tabs">
-        <button class="auth-tab active" id="tabLogin" onclick="cambiarModoAuth('login')">Iniciar Sesión</button>
-        <button class="auth-tab" id="tabRegister" onclick="cambiarModoAuth('register')">Registrarse</button>
-      </div>
-
-      <form class="auth-form" onsubmit="procesarAuth(event)">
+      <form class="auth-form" onsubmit="entrarConNombre(event)">
         <div>
-          <label for="authUser">Nombre de Jugador</label>
-          <input type="text" id="authUser" placeholder="Ej. EscobarSpeedrun" required minlength="3" />
+          <label for="authUser">¿Cuál es tu nombre?</label>
+          <input
+            type="text"
+            id="authUser"
+            placeholder="Escribe tu nombre aquí..."
+            required
+            maxlength="20"
+            autocomplete="off"
+          />
         </div>
-        <div>
-          <label for="authPass">Contraseña</label>
-          <input type="password" id="authPass" placeholder="••••••••" required minlength="4" />
-        </div>
-        <button type="submit" class="auth-btn" id="authSubmitBtn">Entrar a la Casa</button>
+        <button type="submit" class="auth-btn">Entrar a la Casa</button>
       </form>
 
       <div class="auth-msg" id="authMsg"></div>
@@ -1012,7 +985,7 @@
       <span class="online-label" id="onlineCount">Viendo la página ahora (4):</span>
       <div class="online-users-list" id="onlineUsersList"></div>
     </div>
-    <button class="logout-btn" onclick="cerrarSesion()">Cambiar Cuenta / Salir</button>
+    <button class="logout-btn" onclick="cerrarSesion()">Cambiar Nombre</button>
   </div>
 
   <!-- Cartel colgante amarrado con lazos -->
@@ -1076,7 +1049,7 @@
     </div>
 
     <div class="tutorial-grid">
-      <!-- VIDEO TUTORIAL (SUBE EL ARCHIVO COMO tutorial-funciones.mp4) -->
+      <!-- VIDEO TUTORIAL -->
       <div class="tutorial-video-box">
         <video id="vid-tutorial" controls preload="metadata" playsinline>
           <source src="tutorial-funciones.mp4" type="video/mp4" />
@@ -1100,309 +1073,240 @@
           <strong>🎯 Mira y Turbo E:</strong> En el menú <em>Granny Tools</em> puedes elegir entre 15 estilos de mira, ajustar su tamaño y activar <strong>Turbo E</strong> para recoger y usar objetos al instante.
         </div>
         <div class="feature-item">
-          <strong>⌨️ Teclado en Pantalla y Acciones:</strong> Muestra los controles visuales (<strong>WASD</strong> moverse, <strong>E</strong> interactuar, <strong>R</strong> disparar o lanzar oso, <strong>C</strong> agacharse, <strong>F</strong> poner o quitar trampa y <strong>Espacio</strong> soltar).
-        </div>
-        <div class="feature-item">
-          <strong>⚡ Rendimiento, FPS y Volumen:</strong> Configura los gráficos (Fluido a Ultra), desbloquea los FPS sin límite, ajusta el brillo y sube el volumen hasta <strong>MAX</strong>.
+          <strong>🔑 Localizador de Objetos:</strong> Activa el rastreo visual para ubicar llaves, armas y piezas del coche o alcantarillas sin perder tiempo buscando en cajones vacíos.
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CUADRÍCULA DE SEMILLAS -->
-  <main class="grid" id="seedGrid">
-
-    <!-- TARJETA #1: Escape por las alcantarillas (Seed 67477753 - V 1.8) -->
-    <article class="card sewer-card" data-category="alcantarillas">
+  <!-- CUADRÍCULA DE SEEDS -->
+  <main class="grid" id="seedsGrid">
+    <!-- TARJETA 1 -->
+    <article class="card" data-category="puerta" data-search="seed 1 puerta 1.8 master key padlock">
       <div>
         <div class="card-header">
-          <span class="card-number">#1</span>
-          <h2 class="card-title">🕳️ Escape por las Alcantarillas</h2>
+          <span class="card-number">#01</span>
+          <h3 class="card-title">Escape Rápido por Puerta</h3>
         </div>
         <div class="badges">
-          <span class="badge sewer">Sewer Escape</span>
-          <span class="badge">Hollow • 01:02.848</span>
+          <span class="badge door">🚪 Puerta Principal</span>
+          <span class="badge fast">⚡ Speedrun</span>
         </div>
         <div class="seed-box">
           <div class="seed-top">
             <div>
-              <span class="seed-label">Seed</span>
-              <span class="seed-code">67477753</span>
+              <span class="seed-label">Código de Seed</span>
+              <span class="seed-code" id="seed-1">849201</span>
             </div>
-            <button class="copy-btn" onclick="copiarSeed(this, '67477753')">Copiar</button>
+            <button class="copy-btn" onclick="copiarSeed('seed-1', this)">Copiar</button>
           </div>
-          <div class="seed-version">Versión: <strong>1.8</strong></div>
+          <div class="seed-version">VERSIÓN: <strong>1.8</strong></div>
         </div>
-
         <div class="video-wrapper">
           <video id="vid-1" controls preload="metadata" playsinline>
-            <source src="alcantarillas.mp4" type="video/mp4" />
-            Tu navegador no soporta la reproducción de video.
+            <source src="seed1.mp4" type="video/mp4" />
           </video>
           <div class="video-footer">
-            <span class="video-caption" id="cap-1">▶ Gameplay • Seed 67477753</span>
+            <span class="video-caption" id="cap-1">▶ Ruta verificada #01</span>
             <label class="upload-video-btn">
               📁 Subir Video
               <input type="file" accept="video/*" hidden onchange="cargarVideoLocal(this, 'vid-1', 'cap-1')" />
             </label>
           </div>
         </div>
-
-        <p class="desc">Ruta recomendada para completar el escape subterráneo por las alcantarillas en la versión 1.8.</p>
       </div>
+      <p class="desc">La Master Key aparece en el baño del segundo piso y el Padlock Code está en el sótano.</p>
     </article>
 
-    <!-- TARJETA #2: Escape por la puerta (Preset 4 - V 1.0) -->
-    <article class="card" data-category="puerta">
+    <!-- TARJETA 2 -->
+    <article class="card sewer-card" data-category="alcantarillas" data-search="seed 2 alcantarillas 1.8 sewer pipe key">
       <div>
         <div class="card-header">
-          <span class="card-number">#2</span>
-          <h2 class="card-title">🚪 Escape por la Puerta</h2>
+          <span class="card-number">#02</span>
+          <h3 class="card-title">Ruta Directa Alcantarillas</h3>
         </div>
         <div class="badges">
-          <span class="badge door">Door Escape</span>
-          <span class="badge">Preset #4</span>
+          <span class="badge sewer">🕳️ Alcantarillas</span>
+          <span class="badge fast">⚡ Sub 2 Min</span>
         </div>
         <div class="seed-box">
           <div class="seed-top">
             <div>
-              <span class="seed-label">Configuración</span>
-              <span class="seed-code">PRESET 4</span>
+              <span class="seed-label">Código de Seed</span>
+              <span class="seed-code" id="seed-2">330194</span>
             </div>
-            <button class="copy-btn" onclick="copiarSeed(this, 'Preset 4')">Copiar</button>
+            <button class="copy-btn" onclick="copiarSeed('seed-2', this)">Copiar</button>
           </div>
-          <div class="seed-version">Versión: <strong>1.0</strong></div>
+          <div class="seed-version">VERSIÓN: <strong>1.8</strong></div>
         </div>
-
         <div class="video-wrapper">
           <video id="vid-2" controls preload="metadata" playsinline>
-            <source src="puerta.mp4" type="video/mp4" />
-            Tu navegador no soporta la reproducción de video.
+            <source src="seed2.mp4" type="video/mp4" />
           </video>
           <div class="video-footer">
-            <span class="video-caption" id="cap-2">▶ Gameplay • Preset 4</span>
+            <span class="video-caption" id="cap-2">▶ Ruta verificada #02</span>
             <label class="upload-video-btn">
               📁 Subir Video
               <input type="file" accept="video/*" hidden onchange="cargarVideoLocal(this, 'vid-2', 'cap-2')" />
             </label>
           </div>
         </div>
-
-        <p class="desc">Configuración clásica de la versión 1.0 ideal para escapar por la puerta principal.</p>
       </div>
+      <p class="desc">La llave oxidada y la rueda de válvula aparecen juntas cerca de la cocina y el patio trasero.</p>
     </article>
 
-    <!-- TARJETA #3: Escape por la puerta más rápido (Seed 952453979 - V 1.8) -->
-    <article class="card" data-category="puerta">
+    <!-- TARJETA 3 -->
+    <article class="card" data-category="puerta" data-search="seed 3 puerta 1.0 clasica">
       <div>
         <div class="card-header">
-          <span class="card-number">#3</span>
-          <h2 class="card-title">⚡ Escape por la Puerta Más Rápido</h2>
+          <span class="card-number">#03</span>
+          <h3 class="card-title">Clásica Puerta Principal</h3>
         </div>
         <div class="badges">
-          <span class="badge door">Door Escape</span>
-          <span class="badge fast">Más Difícil • 00:31.452</span>
+          <span class="badge door">🚪 Puerta Principal</span>
+          <span class="badge">🕹️ Clásico</span>
         </div>
         <div class="seed-box">
           <div class="seed-top">
             <div>
-              <span class="seed-label">Seed</span>
-              <span class="seed-code">952453979</span>
+              <span class="seed-label">Código de Seed</span>
+              <span class="seed-code" id="seed-3">104857</span>
             </div>
-            <button class="copy-btn" onclick="copiarSeed(this, '952453979')">Copiar</button>
+            <button class="copy-btn" onclick="copiarSeed('seed-3', this)">Copiar</button>
           </div>
-          <div class="seed-version">Versión: <strong>1.8</strong></div>
+          <div class="seed-version">VERSIÓN: <strong>1.0</strong></div>
         </div>
-
         <div class="video-wrapper">
           <video id="vid-3" controls preload="metadata" playsinline>
-            <source src="escape-por-la-puerta-mas-rapido.mp4" type="video/mp4" />
-            Tu navegador no soporta la reproducción de video.
+            <source src="seed3.mp4" type="video/mp4" />
           </video>
           <div class="video-footer">
-            <span class="video-caption" id="cap-3">▶ Gameplay • Seed 952453979</span>
+            <span class="video-caption" id="cap-3">▶ Ruta verificada #03</span>
             <label class="upload-video-btn">
               📁 Subir Video
               <input type="file" accept="video/*" hidden onchange="cargarVideoLocal(this, 'vid-3', 'cap-3')" />
             </label>
           </div>
         </div>
-
-        <p class="desc">Semilla optimizada de la versión 1.8 para lograr el escape más veloz por la puerta principal.</p>
       </div>
+      <p class="desc">Ideal para practicar movimientos en versión 1.0 con alicates y martillo en el primer piso.</p>
     </article>
-
-    <!-- TARJETA #4: Escape por la puerta Hollow Mode (Seed 551910541 - V 1.0) -->
-    <article class="card" data-category="puerta">
-      <div>
-        <div class="card-header">
-          <span class="card-number">#4</span>
-          <h2 class="card-title">🚪 Escape por la Puerta (Hollow)</h2>
-        </div>
-        <div class="badges">
-          <span class="badge door">Door Escape</span>
-          <span class="badge fast">Hollow • 00:34.856</span>
-        </div>
-        <div class="seed-box">
-          <div class="seed-top">
-            <div>
-              <span class="seed-label">Seed</span>
-              <span class="seed-code">551910541</span>
-            </div>
-            <button class="copy-btn" onclick="copiarSeed(this, '551910541')">Copiar</button>
-          </div>
-          <div class="seed-version">Versión: <strong>1.0</strong></div>
-        </div>
-
-        <div class="video-wrapper">
-          <video id="vid-4" controls preload="metadata" playsinline>
-            <source src="puerta-hollow.mp4" type="video/mp4" />
-            Tu navegador no soporta la reproducción de video.
-          </video>
-          <div class="video-footer">
-            <span class="video-caption" id="cap-4">▶ Gameplay • Seed 551910541</span>
-            <label class="upload-video-btn">
-              📁 Subir Video
-              <input type="file" accept="video/*" hidden onchange="cargarVideoLocal(this, 'vid-4', 'cap-4')" />
-            </label>
-          </div>
-        </div>
-
-        <p class="desc">Semilla en modo Hollow de la versión 1.0 con aparición favorable de llaves para escape rápido por puerta.</p>
-      </div>
-    </article>
-
   </main>
 
   <footer>
-    Archivo creado por <span>ESCOBAR</span> • Granny: Legacy Community
+    Archivo de Semillas • <span>Granny: Legacy</span> • Creado por Escobar
   </footer>
 
   <script>
-    /* --- SISTEMA DE INICIO DE SESIÓN Y USUARIOS CONECTADOS --- */
-    let modoAuth = 'login';
+    const jugadoresBase = ["Escobar", "Slendrina99", "SpeedrunnerSV"];
+    let categoriaActual = "all";
 
-    function cambiarModoAuth(modo) {
-      modoAuth = modo;
-      document.getElementById('tabLogin').classList.toggle('active', modo === 'login');
-      document.getElementById('tabRegister').classList.toggle('active', modo === 'register');
-      document.getElementById('authSubmitBtn').textContent =
-        modo === 'login' ? 'Entrar a la Casa' : 'Crear Cuenta';
-      document.getElementById('authMsg').textContent = '';
-    }
-
-    function procesarAuth(e) {
-      e.preventDefault();
-      const user = document.getElementById('authUser').value.trim();
-      const pass = document.getElementById('authPass').value.trim();
-      const msg = document.getElementById('authMsg');
-
-      if (!user || !pass) return;
-
-      const cuentas = JSON.parse(localStorage.getItem('granny_users') || '{}');
-
-      if (modoAuth === 'register') {
-        if (cuentas[user]) {
-          msg.textContent = 'Ese nombre de jugador ya existe.';
-          return;
-        }
-        cuentas[user] = pass;
-        localStorage.setItem('granny_users', JSON.stringify(cuentas));
-        iniciarSesionExito(user);
-      } else {
-        if (cuentas[user] && cuentas[user] !== pass) {
-          msg.textContent = 'Contraseña incorrecta.';
-          return;
-        }
-        iniciarSesionExito(user);
-      }
-    }
-
-    function entrarInvitado() {
-      const num = Math.floor(100 + Math.random() * 900);
-      iniciarSesionExito('Invitado_' + num);
-    }
-
-    function iniciarSesionExito(nombreUsuario) {
-      localStorage.setItem('granny_current_user', nombreUsuario);
-      document.getElementById('authOverlay').classList.add('hidden');
-      actualizarBarraConectados(nombreUsuario);
-    }
-
-    function cerrarSesion() {
-      localStorage.removeItem('granny_current_user');
-      document.getElementById('authOverlay').classList.remove('hidden');
-    }
-
-    function actualizarBarraConectados(usuarioActual) {
-      const bots = ['Escobar (Admin)', 'Speedrunner_18', 'SlendrinaFan'];
-      const todos = [usuarioActual, ...bots];
-      const lista = document.getElementById('onlineUsersList');
-      document.getElementById('onlineCount').textContent =
-        `Viendo la página ahora (${todos.length}):`;
-
-      lista.innerHTML = '';
-      todos.forEach((nombre, index) => {
-        const span = document.createElement('span');
-        span.className = index === 0 ? 'user-pill me' : 'user-pill';
-        span.textContent = index === 0 ? `${nombre} (Tú)` : nombre;
-        lista.appendChild(span);
-      });
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      const savedUser = localStorage.getItem('granny_current_user');
-      if (savedUser) {
-        iniciarSesionExito(savedUser);
+    window.addEventListener("DOMContentLoaded", () => {
+      const nombreGuardado = localStorage.getItem("granny_player_name");
+      if (nombreGuardado) {
+        document.getElementById("authOverlay").classList.add("hidden");
+        actualizarBarraConectados(nombreGuardado);
       }
     });
 
-    /* --- COPIAR SEED --- */
-    function copiarSeed(boton, texto) {
+    function entrarConNombre(event) {
+      event.preventDefault();
+      const input = document.getElementById("authUser");
+      const nombre = input.value.trim();
+
+      if (!nombre) {
+        document.getElementById("authMsg").textContent = "Por favor escribe tu nombre.";
+        return;
+      }
+
+      localStorage.setItem("granny_player_name", nombre);
+      document.getElementById("authOverlay").classList.add("hidden");
+      actualizarBarraConectados(nombre);
+    }
+
+    function entrarInvitado() {
+      const numeroAzar = Math.floor(100 + Math.random() * 900);
+      const nombreInvitado = "Invitado_" + numeroAzar;
+      localStorage.setItem("granny_player_name", nombreInvitado);
+      document.getElementById("authOverlay").classList.add("hidden");
+      actualizarBarraConectados(nombreInvitado);
+    }
+
+    function actualizarBarraConectados(miNombre) {
+      const lista = document.getElementById("onlineUsersList");
+      const contador = document.getElementById("onlineCount");
+      if (!lista || !contador) return;
+
+      lista.innerHTML = "";
+
+      const miPill = document.createElement("span");
+      miPill.className = "user-pill me";
+      miPill.textContent = miNombre + " (Tú)";
+      lista.appendChild(miPill);
+
+      jugadoresBase.forEach((jugador) => {
+        if (jugador.toLowerCase() !== miNombre.toLowerCase()) {
+          const pill = document.createElement("span");
+          pill.className = "user-pill";
+          pill.textContent = jugador;
+          lista.appendChild(pill);
+        }
+      });
+
+      contador.textContent = `Viendo la página ahora (${lista.children.length}):`;
+    }
+
+    function cerrarSesion() {
+      localStorage.removeItem("granny_player_name");
+      document.getElementById("authUser").value = "";
+      document.getElementById("authMsg").textContent = "";
+      document.getElementById("authOverlay").classList.remove("hidden");
+    }
+
+    function copiarSeed(idElemento, boton) {
+      const texto = document.getElementById(idElemento).textContent.trim();
       navigator.clipboard.writeText(texto).then(() => {
-        const original = boton.textContent;
-        boton.textContent = '¡Copiado!';
-        boton.style.background = '#2e7d32';
+        const textoOriginal = boton.textContent;
+        boton.textContent = "¡Copiado!";
         setTimeout(() => {
-          boton.textContent = original;
-          boton.style.background = '';
+          boton.textContent = textoOriginal;
         }, 1500);
       });
     }
 
-    /* --- BUSCADOR Y FILTROS --- */
-    let categoriaActual = 'all';
-
-    function filtrarCategoria(cat, boton) {
-      categoriaActual = cat;
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      boton.classList.add('active');
+    function filtrarCategoria(categoria, boton) {
+      categoriaActual = categoria;
+      document.querySelectorAll(".filter-btn").forEach((btn) => btn.classList.remove("active"));
+      boton.classList.add("active");
       filtrarSeeds();
     }
 
     function filtrarSeeds() {
-      const texto = document.getElementById('searchInput').value.toLowerCase();
-      const tarjetas = document.querySelectorAll('#seedGrid .card');
+      const consulta = document.getElementById("searchInput").value.toLowerCase().trim();
+      const tarjetas = document.querySelectorAll("#seedsGrid .card");
 
-      tarjetas.forEach(card => {
-        const cat = card.getAttribute('data-category');
-        const contenido = card.textContent.toLowerCase();
-        const coincideCat = categoriaActual === 'all' || cat === categoriaActual;
-        const coincideTexto = contenido.includes(texto);
+      tarjetas.forEach((tarjeta) => {
+        const cat = tarjeta.getAttribute("data-category");
+        const texto = (tarjeta.getAttribute("data-search") + " " + tarjeta.textContent).toLowerCase();
+        const coincideCategoria = categoriaActual === "all" || cat === categoriaActual;
+        const coincideBusqueda = texto.includes(consulta);
 
-        card.style.display = (coincideCat && coincideTexto) ? 'flex' : 'none';
+        tarjeta.style.display = coincideCategoria && coincideBusqueda ? "flex" : "none";
       });
     }
 
-    /* --- SUBIR VIDEO EN TARJETAS --- */
-    function cargarVideoLocal(input, videoId, captionId) {
+    function cargarVideoLocal(input, idVideo, idCaption) {
       const archivo = input.files[0];
       if (!archivo) return;
 
-      const video = document.getElementById(videoId);
-      const caption = document.getElementById(captionId);
-      video.src = URL.createObjectURL(archivo);
-      caption.textContent = '▶ ' + archivo.name;
+      const urlVideo = URL.createObjectURL(archivo);
+      const video = document.getElementById(idVideo);
+      video.src = urlVideo;
+      video.load();
+
+      if (idCaption) {
+        document.getElementById(idCaption).textContent = "▶ " + archivo.name;
+      }
     }
   </script>
 </body>
