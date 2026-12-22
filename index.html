@@ -554,7 +554,7 @@
     /* SECCIÓN COMPACTA CON ENLACE DIRECTO AL JUEGO ONLINE */
     .my-game-section {
       max-width: 1120px;
-      margin: 0 auto 2.25rem;
+      margin: 0 auto 1.5rem;
       background: linear-gradient(145deg, rgba(24, 14, 18, 0.95), rgba(12, 12, 18, 0.95));
       border: 1px solid #3d242a;
       border-left: 4px solid var(--blood-bright);
@@ -615,6 +615,91 @@
     .play-link-btn:hover {
       background: var(--blood-bright);
       transform: translateY(-2px);
+    }
+
+    /* SECCIÓN TUTORIAL DE FUNCIONES (DEBAJO DEL BOTÓN DEL JUEGO) */
+    .tutorial-section {
+      max-width: 1120px;
+      margin: 0 auto 2.5rem;
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .tutorial-header {
+      margin-bottom: 1.1rem;
+    }
+
+    .tutorial-badge {
+      display: inline-block;
+      background: rgba(212, 160, 23, 0.2);
+      color: #ffd54f;
+      border: 1px solid rgba(212, 160, 23, 0.45);
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.22rem 0.68rem;
+      border-radius: 999px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+
+    .tutorial-title {
+      font-size: 1.35rem;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+
+    .tutorial-subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .tutorial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .tutorial-video-box {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #353546;
+      background: #050507;
+    }
+
+    .tutorial-video-box video {
+      width: 100%;
+      display: block;
+      max-height: 290px;
+      background: #000;
+    }
+
+    .tutorial-features {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .feature-item {
+      background: #0e0e14;
+      border: 1px solid #262634;
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.88rem;
+      line-height: 1.4;
+      color: #dcdce6;
+    }
+
+    .feature-item strong {
+      color: #ffd54f;
     }
 
     /* Cuadrícula y tarjetas */
@@ -975,9 +1060,51 @@
       </div>
 
       <div>
-        <a href="https://10402352-stack.github.io/granny-online-escobar/" target="_blank" rel="noopener noreferrer" class="play-link-btn">
+        <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="play-link-btn">
           ▶ Granny en navegador sin descargar nada
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN TUTORIAL DE FUNCIONES DEL JUEGO -->
+  <section class="tutorial-section">
+    <div class="tutorial-header">
+      <span class="tutorial-badge">🎥 Tutorial • Guía de Controles y Granny Tools</span>
+      <h2 class="tutorial-title">¿Para qué sirven las funciones del juego?</h2>
+      <p class="tutorial-subtitle">Mira el video tutorial y conoce cómo activar cada herramienta y tecla dentro de la partida.</p>
+    </div>
+
+    <div class="tutorial-grid">
+      <!-- VIDEO TUTORIAL (SUBE EL ARCHIVO COMO tutorial-funciones.mp4) -->
+      <div class="tutorial-video-box">
+        <video id="vid-tutorial" controls preload="metadata" playsinline>
+          <source src="tutorial-funciones.mp4" type="video/mp4" />
+          Tu navegador no soporta la reproducción de video.
+        </video>
+        <div class="video-footer">
+          <span class="video-caption" id="cap-tutorial">▶ Tutorial • Funciones y Granny Tools</span>
+          <label class="upload-video-btn">
+            📁 Subir Video
+            <input type="file" accept="video/*" hidden onchange="cargarVideoLocal(this, 'vid-tutorial', 'cap-tutorial')" />
+          </label>
+        </div>
+      </div>
+
+      <!-- LISTA DE FUNCIONES EXPLICADAS -->
+      <div class="tutorial-features">
+        <div class="feature-item">
+          <strong>⏱️ Reloj Speedrun (Tecla N / L):</strong> Mide tu tiempo exacto de escape. Pulsa <strong>L</strong> para iniciar o pausar, <strong>N</strong> para cambiar el color (Verde o Rainbow) y <strong>Reiniciar</strong> para volver a 00:00.
+        </div>
+        <div class="feature-item">
+          <strong>🎯 Mira y Turbo E:</strong> En el menú <em>Granny Tools</em> puedes elegir entre 15 estilos de mira, ajustar su tamaño y activar <strong>Turbo E</strong> para recoger y usar objetos al instante.
+        </div>
+        <div class="feature-item">
+          <strong>⌨️ Teclado en Pantalla y Acciones:</strong> Muestra los controles visuales (<strong>WASD</strong> moverse, <strong>E</strong> interactuar, <strong>R</strong> disparar o lanzar oso, <strong>C</strong> agacharse, <strong>F</strong> poner o quitar trampa y <strong>Espacio</strong> soltar).
+        </div>
+        <div class="feature-item">
+          <strong>⚡ Rendimiento, FPS y Volumen:</strong> Configura los gráficos (Fluido a Ultra), desbloquea los FPS sin límite, ajusta el brillo y sube el volumen hasta <strong>MAX</strong>.
+        </div>
       </div>
     </div>
   </section>
@@ -1016,7 +1143,7 @@
             <span class="video-caption" id="cap-1">▶ Gameplay • Seed 67477753</span>
             <label class="upload-video-btn">
               📁 Subir Video
-              <input type="file" accept="video/*" hidden onchange="cargarVideoLocal(this, 'vid-1', 'cap-1', 'seed_video_1')" />
+              <input type="file" accept="video/*" hidden onchange="cargarVideoLocal(this, 'vid-1', 'cap-1')" />
             </label>
           </div>
         </div>
@@ -1056,7 +1183,7 @@
             <span class="video-caption" id="cap-2">▶ Gameplay • Preset 4</span>
             <label class="upload-video-btn">
               📁 Subir Video
-              <input type="file" accept="video/*" hidden onchange="cargarVideoLocal(this, 'vid-2', 'cap-2', 'seed_video_2')" />
+              <input type="file" accept="video/*" hidden onchange="cargarVideoLocal(this, 'vid-2', 'cap-2')" />
             </label>
           </div>
         </div>
@@ -1096,7 +1223,7 @@
             <span class="video-caption" id="cap-3">▶ Gameplay • Seed 952453979</span>
             <label class="upload-video-btn">
               📁 Subir Video
-              <input type="file" accept="video/*" hidden onchange="cargarVideoLocal(this, 'vid-3', 'cap-3', 'seed_video_3')" />
+              <input type="file" accept="video/*" hidden onchange="cargarVideoLocal(this, 'vid-3', 'cap-3')" />
             </label>
           </div>
         </div>
@@ -1136,7 +1263,7 @@
             <span class="video-caption" id="cap-4">▶ Gameplay • Seed 551910541</span>
             <label class="upload-video-btn">
               📁 Subir Video
-              <input type="file" accept="video/*" hidden onchange="cargarVideoLocal(this, 'vid-4', 'cap-4', 'seed_video_4')" />
+              <input type="file" accept="video/*" hidden onchange="cargarVideoLocal(this, 'vid-4', 'cap-4')" />
             </label>
           </div>
         </div>
