@@ -360,6 +360,27 @@
 
     .card-header {
       margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .card-number {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.05rem;
+      font-weight: 900;
+      background: var(--blood);
+      color: #ffffff;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      letter-spacing: 1px;
+      box-shadow: 0 0 10px rgba(255, 42, 42, 0.45);
+      flex-shrink: 0;
+    }
+
+    .sewer-card .card-number {
+      background: var(--sewer);
+      box-shadow: 0 0 10px rgba(76, 175, 80, 0.45);
     }
 
     .card-title {
@@ -579,10 +600,11 @@
 
   <main class="grid" id="seedGrid">
 
-    <!-- TARJETA 1: Escape por las alcantarillas (Seed 67477753 - V 1.8) -->
+    <!-- TARJETA #1: Escape por las alcantarillas (Seed 67477753 - V 1.8) -->
     <article class="card sewer-card" data-category="alcantarillas">
       <div>
         <div class="card-header">
+          <span class="card-number">#1</span>
           <h2 class="card-title">🕳️ Escape por las Alcantarillas</h2>
         </div>
         <div class="badges">
@@ -600,7 +622,7 @@
           <div class="seed-version">Versión: <strong>1.8</strong></div>
         </div>
 
-        <!-- Video 1: alcantarillas.mp4 (ya subido) -->
+        <!-- Video #1: alcantarillas.mp4 -->
         <div class="video-wrapper">
           <video controls preload="metadata" playsinline>
             <source src="alcantarillas.mp4" type="video/mp4" />
@@ -613,10 +635,11 @@
       </div>
     </article>
 
-    <!-- TARJETA 2: Escape por la puerta (Preset 4 - V 1.0) -->
+    <!-- TARJETA #2: Escape por la puerta (Preset 4 - V 1.0) -->
     <article class="card" data-category="puerta">
       <div>
         <div class="card-header">
+          <span class="card-number">#2</span>
           <h2 class="card-title">🚪 Escape por la Puerta</h2>
         </div>
         <div class="badges">
@@ -634,7 +657,7 @@
           <div class="seed-version">Versión: <strong>1.0</strong></div>
         </div>
 
-        <!-- Video 2: subir como puerta.mp4 a GitHub -->
+        <!-- Video #2: puerta.mp4 -->
         <div class="video-wrapper">
           <video controls preload="metadata" playsinline>
             <source src="puerta.mp4" type="video/mp4" />
@@ -647,10 +670,11 @@
       </div>
     </article>
 
-    <!-- TARJETA 3: Escape por la puerta más rápido (Seed 952453979 - V 1.8) -->
+    <!-- TARJETA #3: Escape por la puerta más rápido (Seed 952453979 - V 1.8) -->
     <article class="card" data-category="puerta">
       <div>
         <div class="card-header">
+          <span class="card-number">#3</span>
           <h2 class="card-title">⚡ Escape por la Puerta Más Rápido</h2>
         </div>
         <div class="badges">
@@ -668,10 +692,10 @@
           <div class="seed-version">Versión: <strong>1.8</strong></div>
         </div>
 
-        <!-- Video 3: subir como rapida.mp4 a GitHub -->
+        <!-- Video #3: escape-por-la-puerta-más-rápido.mp4 -->
         <div class="video-wrapper">
           <video controls preload="metadata" playsinline>
-            <source src="rapida.mp4" type="video/mp4" />
+            <source src="escape-por-la-puerta-más-rápido.mp4" type="video/mp4" />
             Tu navegador no soporta la reproducción de video.
           </video>
           <div class="video-caption">▶ Gameplay Completo • Seed 952453979</div>
