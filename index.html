@@ -301,15 +301,20 @@
       border-color: rgba(212, 160, 23, 0.45);
     }
 
+    /* Caja de Seed con versión abajo */
     .seed-box {
       background: #0a0a0e;
       border: 1px dashed #3a3a4a;
       padding: 0.85rem 1rem;
       border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .seed-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1rem;
+      gap: 0.75rem;
     }
 
     .seed-label {
@@ -327,6 +332,27 @@
       font-weight: bold;
       color: #ffffff;
       letter-spacing: 1.5px;
+    }
+
+    .seed-version {
+      margin-top: 0.55rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .seed-version strong {
+      color: var(--blood-bright);
+      letter-spacing: 0.5px;
+    }
+
+    .sewer-card .seed-version strong {
+      color: var(--sewer-bright);
     }
 
     .copy-btn {
@@ -405,15 +431,17 @@
           <h2 class="card-title">🕳️ Escape por las Alcantarillas</h2>
         </div>
         <div class="badges">
-          <span class="badge">Versión 1.8</span>
           <span class="badge sewer">Sewer Escape</span>
         </div>
         <div class="seed-box">
-          <div>
-            <span class="seed-label">Seed</span>
-            <span class="seed-code">67477753</span>
+          <div class="seed-top">
+            <div>
+              <span class="seed-label">Seed</span>
+              <span class="seed-code">67477753</span>
+            </div>
+            <button class="copy-btn" onclick="copiarSeed(this, '67477753')">Copiar</button>
           </div>
-          <button class="copy-btn" onclick="copiarSeed(this, '67477753')">Copiar</button>
+          <div class="seed-version">Versión: <strong>1.8</strong></div>
         </div>
         <p class="desc">Ruta recomendada para completar el escape subterráneo por las alcantarillas en la versión 1.8.</p>
       </div>
@@ -426,16 +454,18 @@
           <h2 class="card-title">🚪 Escape por la Puerta</h2>
         </div>
         <div class="badges">
-          <span class="badge">Versión 1.0</span>
           <span class="badge door">Door Escape</span>
           <span class="badge">Preset #4</span>
         </div>
         <div class="seed-box">
-          <div>
-            <span class="seed-label">Configuración</span>
-            <span class="seed-code">PRESET 4</span>
+          <div class="seed-top">
+            <div>
+              <span class="seed-label">Configuración</span>
+              <span class="seed-code">PRESET 4</span>
+            </div>
+            <button class="copy-btn" onclick="copiarSeed(this, 'Preset 4')">Copiar</button>
           </div>
-          <button class="copy-btn" onclick="copiarSeed(this, 'Preset 4')">Copiar</button>
+          <div class="seed-version">Versión: <strong>1.0</strong></div>
         </div>
         <p class="desc">Configuración clásica de la versión 1.0 ideal para escapar por la puerta principal.</p>
       </div>
@@ -448,16 +478,18 @@
           <h2 class="card-title">⚡ Escape por la Puerta Más Rápido</h2>
         </div>
         <div class="badges">
-          <span class="badge">Versión 1.8</span>
           <span class="badge door">Door Escape</span>
           <span class="badge fast">Ultra Rápida</span>
         </div>
         <div class="seed-box">
-          <div>
-            <span class="seed-label">Seed</span>
-            <span class="seed-code">952453979</span>
+          <div class="seed-top">
+            <div>
+              <span class="seed-label">Seed</span>
+              <span class="seed-code">952453979</span>
+            </div>
+            <button class="copy-btn" onclick="copiarSeed(this, '952453979')">Copiar</button>
           </div>
-          <button class="copy-btn" onclick="copiarSeed(this, '952453979')">Copiar</button>
+          <div class="seed-version">Versión: <strong>1.8</strong></div>
         </div>
         <p class="desc">Semilla optimizada de la versión 1.8 para lograr el escape más veloz por la puerta principal.</p>
       </div>
