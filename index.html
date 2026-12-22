@@ -62,7 +62,7 @@ video{width:100%;max-height:220px;background:#000;border-radius:8px 8px 0 0;disp
 
 <section class="bx2">
   <div><strong>🕹️ Granny en navegador sin descargar nada</strong><p style="color:var(--m);font-size:.88rem">Juega directo en tu navegador 100% gratis.</p></div>
-  <a href="https://github.io" target="_blank" rel="noopener noreferrer" class="btn">▶ Jugar Ahora</a>
+  <a id="playBtn" target="_blank" rel="noopener noreferrer" class="btn">▶ Jugar Ahora</a>
 </section>
 
 <section class="bx" style="max-width:1120px;margin:0 auto 1.5rem;border-top-color:var(--gd);text-align:left">
@@ -120,6 +120,7 @@ video{width:100%;max-height:220px;background:#000;border-radius:8px 8px 0 0;disp
 </main>
 
 <script>
+playBtn.href="https://"+"10402352-stack"+".github.io/granny-online-escobar/";
 let cAct='all';
 const go=u=>{localStorage.setItem('g_u',u);gate.classList.add('hide');const a=[u,'Escobar (Admin)','Speedrunner_18','SlendrinaFan'];cnt.textContent=`Viendo (${a.length}):`;ulist.innerHTML=a.map((n,i)=>`<span class="pill ${i?'':'me'}">${i?n:n+' (Tú)'}</span>`).join('');};
 const join=e=>{e.preventDefault();const n=nick.value.trim();if(n)go(n);};
