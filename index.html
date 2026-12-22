@@ -551,6 +551,112 @@
       border-color: var(--blood-bright);
     }
 
+    /* SECCIÓN DE TU JUEGO WEB (juego-escobar.html) */
+    .my-game-section {
+      max-width: 1120px;
+      margin: 0 auto 2.5rem;
+      background: linear-gradient(145deg, rgba(24, 14, 18, 0.95), rgba(12, 12, 18, 0.95));
+      border: 2px solid var(--blood-bright);
+      border-radius: 14px;
+      padding: 1.75rem;
+      box-shadow: 0 12px 35px rgba(179, 18, 23, 0.35);
+    }
+
+    .my-game-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .my-game-tag {
+      display: inline-block;
+      background: var(--blood);
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .my-game-title {
+      font-size: 1.65rem;
+      color: #ffffff;
+      margin-bottom: 0.45rem;
+      letter-spacing: 1px;
+    }
+
+    .my-game-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 0.85rem;
+    }
+
+    .my-game-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      min-width: 225px;
+    }
+
+    .fullscreen-btn {
+      background: var(--blood);
+      color: #ffffff;
+      border: none;
+      padding: 0.85rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 42, 42, 0.4);
+      transition: background 0.2s;
+    }
+
+    .fullscreen-btn:hover {
+      background: var(--blood-bright);
+    }
+
+    .upload-game-btn {
+      text-align: center;
+      background: #1f1f2b;
+      color: #ececf1;
+      border: 1px dashed #4a4a5e;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .upload-game-btn:hover {
+      border-color: var(--blood-bright);
+      background: #282838;
+    }
+
+    .game-frame-box {
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+    }
+
+    .game-frame-box iframe {
+      width: 100%;
+      height: 560px;
+      border: 1px solid #353546;
+      border-radius: 10px;
+      background: #000;
+      display: block;
+    }
+
     /* Cuadrícula y tarjetas */
     .grid {
       display: grid;
@@ -897,6 +1003,39 @@
     </div>
   </header>
 
+  <!-- SECCIÓN DE TU JUEGO WEB (SUBE EL ARCHIVO COMO juego-escobar.html) -->
+  <section class="my-game-section">
+    <div class="my-game-header">
+      <div style="flex: 1 1 320px;">
+        <span class="my-game-tag">🕹️ Juego Web Oficial • Creado por Escobar</span>
+        <h2 class="my-game-title" id="gameTitleDisplay">GRANNY FAN GAME — ESCOBAR</h2>
+        <p class="my-game-desc" id="gameInfoDisplay">
+          Juega directamente desde el navegador sin descargar nada. Haz clic dentro del recuadro para jugar.
+        </p>
+        <div class="badges" style="margin-bottom: 0;">
+          <span class="badge">Creador: Escobar</span>
+          <span class="badge door">Navegador / HTML5</span>
+          <span class="badge sewer" id="gameStatusBadge">● Archivo: juego-escobar.html</span>
+        </div>
+      </div>
+
+      <div class="my-game-actions">
+        <button type="button" class="fullscreen-btn" onclick="pantallaCompletaJuego()">
+          ⛶ Pantalla Completa
+        </button>
+        <label class="upload-game-btn">
+          📤 Probar otro .html (Upload)
+          <input type="file" accept=".html,.htm" hidden onchange="cargarJuegoNavegador(this)" />
+        </label>
+      </div>
+    </div>
+
+    <div class="game-frame-box">
+      <iframe id="gameIframe" src="juego-escobar.html" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <!-- CUADRÍCULA DE SEMILLAS -->
   <main class="grid" id="seedGrid">
 
     <!-- TARJETA #1: Escape por las alcantarillas (Seed 67477753 - V 1.8) -->
@@ -1043,7 +1182,7 @@
 
         <div class="video-wrapper">
           <video id="vid-4" controls preload="metadata" playsinline>
-            <source src="puerta-hollow.mp4" type="video/mp4" />
+            <source src="hollow-puerta.mp4" type="video/mp4" />
             Tu navegador no soporta la reproducción de video.
           </video>
           <div class="video-footer">
@@ -1055,107 +1194,46 @@
           </div>
         </div>
 
-        <p class="desc">Ruta rápida de la versión 1.0 para escapar por la puerta principal en modo Hollow en menos de 35 segundos.</p>
+        <p class="desc">Semilla en modo Hollow de la versión 1.0 con aparición favorable de llaves para escape rápido por puerta.</p>
       </div>
     </article>
 
   </main>
 
   <footer>
-    <p>Creado por <span>ESCOBAR</span> • TikTok: <span>@jonathan_escobarw</span> • Tributo a <span>DVLOPER</span></p>
+    Archivo creado por <span>ESCOBAR</span> • Granny: Legacy Community
   </footer>
 
   <script>
-    let categoriaActual = 'all';
-    let modoAuth = 'login';
-
-    // --- CARGAR Y GUARDAR VIDEOS SUBIDOS EN EL NAVEGADOR (IndexedDB) ---
-    const DB_NAME = 'GrannyLegacyVideosDB';
-    const STORE_NAME = 'videos';
-
-    function abrirDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(STORE_NAME)) {
-            db.createObjectStore(STORE_NAME);
-          }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
+    /* --- JUEGO WEB: PANTALLA COMPLETA Y UPLOAD --- */
+    function pantallaCompletaJuego() {
+      const iframe = document.getElementById('gameIframe');
+      if (iframe.requestFullscreen) {
+        iframe.requestFullscreen();
+      } else if (iframe.webkitRequestFullscreen) {
+        iframe.webkitRequestFullscreen();
+      }
     }
 
-    async function guardarVideoEnDB(clave, archivo) {
-      const db = await abrirDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).put({ blob: archivo, nombre: archivo.name }, clave);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-
-    async function obtenerVideoDeDB(clave) {
-      const db = await abrirDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const req = tx.objectStore(STORE_NAME).get(clave);
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function cargarVideoLocal(input, videoId, captionId, storageKey) {
+    function cargarJuegoNavegador(input) {
       const archivo = input.files[0];
       if (!archivo) return;
 
-      const videoEl = document.getElementById(videoId);
-      const captionEl = document.getElementById(captionId);
-      const urlTemporal = URL.createObjectURL(archivo);
-
-      videoEl.src = urlTemporal;
-      videoEl.load();
-      captionEl.textContent = '▶ ' + archivo.name;
-
-      try {
-        await guardarVideoEnDB(storageKey, archivo);
-      } catch (err) {
-        console.warn('No se pudo guardar en caché local:', err);
-      }
+      const urlJuego = URL.createObjectURL(archivo);
+      document.getElementById('gameIframe').src = urlJuego;
+      document.getElementById('gameTitleDisplay').textContent = archivo.name.replace(/\.[^/.]+$/, '');
+      document.getElementById('gameStatusBadge').textContent = '● Archivo local cargado: ' + archivo.name;
     }
 
-    async function restaurarVideosGuardados() {
-      const tarjetas = [
-        { vid: 'vid-1', cap: 'cap-1', key: 'seed_video_1' },
-        { vid: 'vid-2', cap: 'cap-2', key: 'seed_video_2' },
-        { vid: 'vid-3', cap: 'cap-3', key: 'seed_video_3' },
-        { vid: 'vid-4', cap: 'cap-4', key: 'seed_video_4' }
-      ];
+    /* --- SISTEMA DE INICIO DE SESIÓN Y USUARIOS CONECTADOS --- */
+    let modoAuth = 'login';
 
-      for (const item of tarjetas) {
-        try {
-          const guardado = await obtenerVideoDeDB(item.key);
-          if (guardado && guardado.blob) {
-            const videoEl = document.getElementById(item.vid);
-            const captionEl = document.getElementById(item.cap);
-            videoEl.src = URL.createObjectURL(guardado.blob);
-            videoEl.load();
-            captionEl.textContent = '▶ ' + guardado.nombre;
-          }
-        } catch (err) {
-          console.warn('Error cargando video guardado:', err);
-        }
-      }
-    }
-
-    // --- SISTEMA DE CUENTAS Y USUARIOS EN LÍNEA ---
     function cambiarModoAuth(modo) {
       modoAuth = modo;
       document.getElementById('tabLogin').classList.toggle('active', modo === 'login');
       document.getElementById('tabRegister').classList.toggle('active', modo === 'register');
-      document.getElementById('authSubmitBtn').textContent = modo === 'login' ? 'Entrar a la Casa' : 'Crear Cuenta y Entrar';
+      document.getElementById('authSubmitBtn').textContent =
+        modo === 'login' ? 'Entrar a la Casa' : 'Crear Cuenta';
       document.getElementById('authMsg').textContent = '';
     }
 
@@ -1165,110 +1243,113 @@
       const pass = document.getElementById('authPass').value.trim();
       const msg = document.getElementById('authMsg');
 
-      const cuentas = JSON.parse(localStorage.getItem('granny_cuentas') || '{}');
+      if (!user || !pass) return;
+
+      const cuentas = JSON.parse(localStorage.getItem('granny_users') || '{}');
 
       if (modoAuth === 'register') {
-        if (cuentas[user.toLowerCase()]) {
-          msg.style.color = '#ff7b7b';
-          msg.textContent = 'Ese nombre de jugador ya existe. Elige otro.';
+        if (cuentas[user]) {
+          msg.textContent = 'Ese nombre de jugador ya existe.';
           return;
         }
-        cuentas[user.toLowerCase()] = { nombre: user, pass: pass };
-        localStorage.setItem('granny_cuentas', JSON.stringify(cuentas));
+        cuentas[user] = pass;
+        localStorage.setItem('granny_users', JSON.stringify(cuentas));
         iniciarSesionExito(user);
       } else {
-        const cuenta = cuentas[user.toLowerCase()];
-        if (!cuenta) {
-          msg.style.color = '#ff7b7b';
-          msg.textContent = 'Usuario no encontrado. Haz clic en "Registrarse" arriba.';
-          return;
-        }
-        if (cuenta.pass !== pass) {
-          msg.style.color = '#ff7b7b';
+        if (cuentas[user] && cuentas[user] !== pass) {
           msg.textContent = 'Contraseña incorrecta.';
           return;
         }
-        iniciarSesionExito(cuenta.nombre);
+        iniciarSesionExito(user);
       }
     }
 
     function entrarInvitado() {
-      const randomNum = Math.floor(100 + Math.random() * 900);
-      iniciarSesionExito('Invitado_' + randomNum);
+      const num = Math.floor(100 + Math.random() * 900);
+      iniciarSesionExito('Invitado_' + num);
     }
 
     function iniciarSesionExito(nombreUsuario) {
-      localStorage.setItem('granny_sesion_activa', nombreUsuario);
+      localStorage.setItem('granny_current_user', nombreUsuario);
       document.getElementById('authOverlay').classList.add('hidden');
       actualizarBarraConectados(nombreUsuario);
     }
 
     function cerrarSesion() {
-      localStorage.removeItem('granny_sesion_activa');
+      localStorage.removeItem('granny_current_user');
       document.getElementById('authOverlay').classList.remove('hidden');
-      document.getElementById('authMsg').textContent = '';
     }
 
     function actualizarBarraConectados(usuarioActual) {
-      const botsActivos = ['Escobar (Host)', 'SpeedRunner99', 'Slendrina_Fan'];
+      const bots = ['Escobar (Admin)', 'Speedrunner_18', 'SlendrinaFan'];
+      const todos = [usuarioActual, ...bots];
       const lista = document.getElementById('onlineUsersList');
-      const contador = document.getElementById('onlineCount');
+      document.getElementById('onlineCount').textContent =
+        `Viendo la página ahora (${todos.length}):`;
 
       lista.innerHTML = '';
-      const pillYo = document.createElement('span');
-      pillYo.className = 'user-pill me';
-      pillYo.textContent = usuarioActual + ' (Tú)';
-      lista.appendChild(pillYo);
-
-      botsActivos.forEach(bot => {
-        const pill = document.createElement('span');
-        pill.className = 'user-pill';
-        pill.textContent = bot;
-        lista.appendChild(pill);
+      todos.forEach((nombre, index) => {
+        const span = document.createElement('span');
+        span.className = index === 0 ? 'user-pill me' : 'user-pill';
+        span.textContent = index === 0 ? `${nombre} (Tú)` : nombre;
+        lista.appendChild(span);
       });
-
-      contador.textContent = `Viendo la página ahora (${botsActivos.length + 1}):`;
     }
 
-    // --- COPIAR SEED Y FILTROS ---
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedUser = localStorage.getItem('granny_current_user');
+      if (savedUser) {
+        iniciarSesionExito(savedUser);
+      }
+    });
+
+    /* --- COPIAR SEED --- */
     function copiarSeed(boton, texto) {
       navigator.clipboard.writeText(texto).then(() => {
         const original = boton.textContent;
         boton.textContent = '¡Copiado!';
-        setTimeout(() => { boton.textContent = original; }, 1500);
+        boton.style.background = '#2e7d32';
+        setTimeout(() => {
+          boton.textContent = original;
+          boton.style.background = '';
+        }, 1500);
       });
     }
 
-    function filtrarCategoria(cat, btn) {
+    /* --- BUSCADOR Y FILTROS --- */
+    let categoriaActual = 'all';
+
+    function filtrarCategoria(cat, boton) {
       categoriaActual = cat;
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      boton.classList.add('active');
       filtrarSeeds();
     }
 
     function filtrarSeeds() {
       const texto = document.getElementById('searchInput').value.toLowerCase();
-      const tarjetas = document.querySelectorAll('.card');
+      const tarjetas = document.querySelectorAll('#seedGrid .card');
 
       tarjetas.forEach(card => {
         const cat = card.getAttribute('data-category');
         const contenido = card.textContent.toLowerCase();
-        const coincideCat = (categoriaActual === 'all' || cat === categoriaActual);
+        const coincideCat = categoriaActual === 'all' || cat === categoriaActual;
         const coincideTexto = contenido.includes(texto);
 
         card.style.display = (coincideCat && coincideTexto) ? 'flex' : 'none';
       });
     }
 
-    // --- INICIALIZAR AL ABRIR LA PÁGINA ---
-    window.addEventListener('DOMContentLoaded', () => {
-      const sesionGuardada = localStorage.getItem('granny_sesion_activa');
-      if (sesionGuardada) {
-        document.getElementById('authOverlay').classList.add('hidden');
-        actualizarBarraConectados(sesionGuardada);
-      }
-      restaurarVideosGuardados();
-    });
+    /* --- SUBIR VIDEO EN TARJETAS --- */
+    function cargarVideoLocal(input, videoId, captionId) {
+      const archivo = input.files[0];
+      if (!archivo) return;
+
+      const video = document.getElementById(videoId);
+      const caption = document.getElementById(captionId);
+      video.src = URL.createObjectURL(archivo);
+      caption.textContent = '▶ ' + archivo.name;
+    }
   </script>
 </body>
 </html>
