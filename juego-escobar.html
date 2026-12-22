@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Granny Legacy — el juego real</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:#0b0a09;overflow:hidden;font-family:system-ui,sans-serif}
+  #bar{white-space:nowrap;overflow-x:auto;position:fixed;top:0;left:0;right:0;height:38px;display:flex;align-items:center;
+       gap:10px;padding:0 12px;background:#11100e;border-bottom:1px solid #2f2a24;z-index:10}
+  #bar b{color:#c99a49;font-size:13px;letter-spacing:1px}
+  #bar a,#bar button{background:#1a1815;border:1px solid #2f2a24;color:#efeaE0;
+       font:inherit;font-size:12px;padding:6px 12px;border-radius:6px;cursor:pointer;text-decoration:none}
+  #bar a:hover,#bar button:hover{border-color:#c99a49;color:#fff}
+  #spacer{flex:1}
+  #stage{position:fixed;top:38px;left:0;right:0;bottom:0;background:#000}
+  #frame{border:0;width:100%;height:100%;background:#000;filter:brightness(1.7) saturate(3.4) contrast(1.15);transform-origin:0 0}
+  #stage{overflow:hidden;isolation:isolate}
+  /* Capa "screen": aclara lo oscuro y casi no cambia lo que ya está iluminado */
+  #sombras{position:absolute;inset:0;background:#fff;opacity:.1;mix-blend-mode:screen;pointer-events:none}
+  #bar select{background:#1a1815;color:#efeae0;border:1px solid #2f2a24;padding:4px}
+  #stage:fullscreen{top:0}
+  #bar label{color:#efeae0;font-size:12px;display:flex;align-items:center;gap:6px}
+  #luz{width:130px;accent-color:#c99a49}
+</style>
+</head>
+<body>
+<div id="bar">
+  <b>GRANNY LEGACY</b>
+  <span id="spacer"></span>
+  <label>Color <input id="color" type="number" min="0" step="any" value="3.4" style="width:90px"></label>
+  <label>Rendimiento <select id="res"><option value="1">Calidad</option><option value="0.75">Fluido</option><option value="0.55">Muy fluido</option><option value="0.4">Ultra fluido</option></select></label>
+  <label>Brillo <input id="brillo" type="number" min="0" step="any" value="1.7" style="width:90px"></label>
+  <label>Sombras <input id="luz" type="number" min="0" step="any" value="0.1" style="width:90px"></label>
+  <a href="https://game.grannylegacy.org/grannylegacy-b1/index.html" target="_blank" rel="noopener">Abrir en pestaña nueva</a>
+  <button id="reset">Restablecer</button>
+  <button id="fs">Pantalla completa</button>
+</div>
+<div id="stage">
+<iframe id="frame"
+  src="https://game.grannylegacy.org/grannylegacy-b1/index.html"
+  allow="fullscreen; autoplay; gamepad; keyboard-map; pointer-lock"
+  allowfullscreen
+  referrerpolicy="no-referrer-when-downgrade"></iframe>
+<div id="sombras"></div>
+</div>
+<script>
+  document.getElementById('fs').onclick = () => {
+    const f = document.getElementById('stage');
+    (f.requestFullscreen || f.webkitRequestFullscreen).call(f)?.catch(()=>{});
+  };
+  const juego = document.getElementById('frame');
+  const luz = document.getElementById('luz');
+  const color = document.getElementById('color');
+  const res = document.getElementById('res');
+  const brillo = document.getElementById('brillo');
+  const aplicar = () => {
+    // Casilla vacía o negativa cuenta como 0
+    const n = c => Math.max(0, Number(c.value) || 0);
+    juego.style.filter = `brightness(${n(brillo)}) saturate(${n(color)}) contrast(1.15)`;
+    document.getElementById('sombras').style.opacity = Math.min(1, n(luz));
+  };
+  color.oninput = brillo.oninput = luz.oninput = aplicar;
+  document.getElementById('reset').onclick = () => {
+    color.value = 3.4; brillo.value = 1.7; luz.value = 0.1;
+    aplicar(); juego.focus();
+  };
+  // Dibuja el juego más pequeño y lo estira: menos píxeles que calcular.
+  res.onchange = () => {
+    const r = Number(res.value);
+    juego.style.width = juego.style.height = (r * 100) + '%';
+    juego.style.transform = `scale(${1 / r})`;
+    juego.focus();
+  };
+  // Enter devuelve el teclado al juego
+  [color, luz, document.getElementById('brillo')].forEach(c => c.onkeydown = e => { if (e.key === 'Enter') juego.focus(); });
+  addEventListener('keydown', e => {
+    if (e.key === 'F11'){ e.preventDefault(); document.getElementById('fs').click(); }
+  });
+</script>
+</body>
+</html>
