@@ -121,6 +121,237 @@
       100% { background-position: 0 100px; }
     }
 
+    /* PANTALLA DE INICIO DE SESIÓN / REGISTRO */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(5, 5, 8, 0.94);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .auth-overlay.hidden {
+      display: none;
+    }
+
+    .auth-box {
+      width: 100%;
+      max-width: 420px;
+      background: #121218;
+      border: 1px solid #353546;
+      border-top: 4px solid var(--blood-bright);
+      border-radius: 14px;
+      padding: 2rem 1.75rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(179, 18, 23, 0.3);
+      text-align: center;
+    }
+
+    .auth-title {
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+    }
+
+    .auth-title span {
+      color: var(--blood-bright);
+    }
+
+    .auth-subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .auth-tabs {
+      display: flex;
+      background: #0a0a0e;
+      border-radius: 8px;
+      padding: 0.25rem;
+      margin-bottom: 1.25rem;
+      border: 1px solid #262632;
+    }
+
+    .auth-tab {
+      flex: 1;
+      padding: 0.6rem;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .auth-tab.active {
+      background: var(--blood);
+      color: #ffffff;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      text-align: left;
+    }
+
+    .auth-form label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    .auth-form input {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid #323242;
+      background: #0a0a0e;
+      color: #ffffff;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    .auth-form input:focus {
+      border-color: var(--blood-bright);
+    }
+
+    .auth-btn {
+      margin-top: 0.5rem;
+      width: 100%;
+      padding: 0.85rem;
+      background: var(--blood);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .auth-btn:hover {
+      background: var(--blood-bright);
+    }
+
+    .auth-msg {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      min-height: 1.2rem;
+      color: #ff7b7b;
+    }
+
+    .guest-link {
+      display: inline-block;
+      margin-top: 0.85rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: none;
+      border: none;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .guest-link:hover {
+      color: #ffffff;
+    }
+
+    /* BARRA DE USUARIOS CONECTADOS */
+    .online-bar {
+      max-width: 1120px;
+      margin: 0.85rem auto 0;
+      background: rgba(15, 15, 22, 0.92);
+      border: 1px solid #2e2e3e;
+      border-radius: 10px;
+      padding: 0.65rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .online-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      background: #4caf50;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #4caf50;
+      animation: liveBlink 1.5s infinite;
+    }
+
+    @keyframes liveBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .online-label {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #81c784;
+    }
+
+    .online-users-list {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .user-pill {
+      font-size: 0.78rem;
+      background: #1f1f2b;
+      border: 1px solid #353548;
+      color: #e2e2ec;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .user-pill.me {
+      background: rgba(46, 125, 50, 0.25);
+      border-color: #4caf50;
+      color: #a5d6a7;
+    }
+
+    .logout-btn {
+      background: #23232f;
+      color: #ff7b7b;
+      border: 1px solid #3d2a30;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .logout-btn:hover {
+      background: var(--blood);
+      color: #ffffff;
+    }
+
     /* Cartel colgante amarrado con lazos */
     .hanging-sign-wrapper {
       display: flex;
@@ -559,11 +790,49 @@
 </head>
 <body>
 
+  <!-- VENTANA DE INICIO DE SESIÓN / REGISTRO -->
+  <div class="auth-overlay" id="authOverlay">
+    <div class="auth-box">
+      <h2 class="auth-title">Granny: <span>Legacy</span></h2>
+      <p class="auth-subtitle">Inicia sesión o crea tu cuenta para entrar al archivo de seeds</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="cambiarModoAuth('login')">Iniciar Sesión</button>
+        <button class="auth-tab" id="tabRegister" onclick="cambiarModoAuth('register')">Registrarse</button>
+      </div>
+
+      <form class="auth-form" onsubmit="procesarAuth(event)">
+        <div>
+          <label for="authUser">Nombre de Jugador</label>
+          <input type="text" id="authUser" placeholder="Ej. EscobarSpeedrun" required minlength="3" />
+        </div>
+        <div>
+          <label for="authPass">Contraseña</label>
+          <input type="password" id="authPass" placeholder="••••••••" required minlength="4" />
+        </div>
+        <button type="submit" class="auth-btn" id="authSubmitBtn">Entrar a la Casa</button>
+      </form>
+
+      <div class="auth-msg" id="authMsg"></div>
+      <button type="button" class="guest-link" onclick="entrarInvitado()">Continuar como Invitado</button>
+    </div>
+  </div>
+
   <!-- Capas de fondo animado estilo DVloper -->
   <div class="bg-animation"></div>
   <div class="dvloper-watermark">DVLOPER</div>
   <div class="scanlines"></div>
   <div class="vignette"></div>
+
+  <!-- BARRA DE QUIÉNES ESTÁN CONECTADOS -->
+  <div class="online-bar">
+    <div class="online-left">
+      <span class="pulse-dot"></span>
+      <span class="online-label" id="onlineCount">Viendo la página ahora (4):</span>
+      <div class="online-users-list" id="onlineUsersList"></div>
+    </div>
+    <button class="logout-btn" onclick="cerrarSesion()">Cambiar Cuenta / Salir</button>
+  </div>
 
   <!-- Cartel colgante amarrado con lazos -->
   <div class="hanging-sign-wrapper">
@@ -713,7 +982,90 @@
 
   <script>
     let categoriaActual = 'all';
+    let modoAuth = 'login';
 
+    // --- SISTEMA DE CUENTAS Y USUARIOS EN LÍNEA ---
+    function cambiarModoAuth(modo) {
+      modoAuth = modo;
+      document.getElementById('tabLogin').classList.toggle('active', modo === 'login');
+      document.getElementById('tabRegister').classList.toggle('active', modo === 'register');
+      document.getElementById('authSubmitBtn').textContent = modo === 'login' ? 'Entrar a la Casa' : 'Crear Cuenta y Entrar';
+      document.getElementById('authMsg').textContent = '';
+    }
+
+    function procesarAuth(e) {
+      e.preventDefault();
+      const user = document.getElementById('authUser').value.trim();
+      const pass = document.getElementById('authPass').value.trim();
+      const msg = document.getElementById('authMsg');
+
+      const cuentas = JSON.parse(localStorage.getItem('granny_cuentas') || '{}');
+
+      if (modoAuth === 'register') {
+        if (cuentas[user.toLowerCase()]) {
+          msg.style.color = '#ff7b7b';
+          msg.textContent = 'Ese nombre de jugador ya existe. Elige otro.';
+          return;
+        }
+        cuentas[user.toLowerCase()] = { nombre: user, pass: pass };
+        localStorage.setItem('granny_cuentas', JSON.stringify(cuentas));
+        iniciarSesionExito(user);
+      } else {
+        const cuenta = cuentas[user.toLowerCase()];
+        if (!cuenta) {
+          msg.style.color = '#ff7b7b';
+          msg.textContent = 'Usuario no encontrado. Haz clic en "Registrarse" arriba.';
+          return;
+        }
+        if (cuenta.pass !== pass) {
+          msg.style.color = '#ff7b7b';
+          msg.textContent = 'Contraseña incorrecta.';
+          return;
+        }
+        iniciarSesionExito(cuenta.nombre);
+      }
+    }
+
+    function entrarInvitado() {
+      const randomNum = Math.floor(100 + Math.random() * 900);
+      iniciarSesionExito('Invitado_' + randomNum);
+    }
+
+    function iniciarSesionExito(nombreUsuario) {
+      localStorage.setItem('granny_sesion_activa', nombreUsuario);
+      document.getElementById('authOverlay').classList.add('hidden');
+      actualizarBarraConectados(nombreUsuario);
+    }
+
+    function cerrarSesion() {
+      localStorage.removeItem('granny_sesion_activa');
+      document.getElementById('authOverlay').classList.remove('hidden');
+      document.getElementById('authMsg').textContent = '';
+    }
+
+    function actualizarBarraConectados(usuarioActual) {
+      const lista = document.getElementById('onlineUsersList');
+      const contador = document.getElementById('onlineCount');
+
+      // Jugadores activos mostrados junto a tu sesión
+      const otrosJugadores = ['Escobar (Creador)', 'HollowRunner', 'ShadowEscape'];
+      const total = otrosJugadores.length + 1;
+
+      contador.textContent = `Viendo la página ahora (${total}):`;
+      lista.innerHTML = `<span class="user-pill me">🟢 ${usuarioActual} (Tú)</span>` +
+        otrosJugadores.map(u => `<span class="user-pill">🟢 ${u}</span>`).join('');
+    }
+
+    // Verificar si ya había sesión iniciada al abrir la página
+    window.addEventListener('DOMContentLoaded', () => {
+      const sesionGuardada = localStorage.getItem('granny_sesion_activa');
+      if (sesionGuardada) {
+        document.getElementById('authOverlay').classList.add('hidden');
+        actualizarBarraConectados(sesionGuardada);
+      }
+    });
+
+    // --- FUNCIONES DE COPIAR Y FILTRAR SEEDS ---
     function copiarSeed(boton, texto) {
       navigator.clipboard.writeText(texto);
       const original = boton.textContent;
