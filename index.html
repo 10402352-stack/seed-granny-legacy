@@ -575,7 +575,7 @@
       display: inline-block;
       background: var(--blood);
       color: #fff;
-      font-family: 'Courier New', monospace;
+      font-family: 'Courier New', Courier, monospace;
       font-size: 0.78rem;
       font-weight: 800;
       padding: 0.25rem 0.75rem;
@@ -623,24 +623,6 @@
 
     .fullscreen-btn:hover {
       background: var(--blood-bright);
-    }
-
-    .upload-game-btn {
-      text-align: center;
-      background: #1f1f2b;
-      color: #ececf1;
-      border: 1px dashed #4a4a5e;
-      padding: 0.65rem 1rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .upload-game-btn:hover {
-      border-color: var(--blood-bright);
-      background: #282838;
     }
 
     .game-frame-box {
@@ -1003,7 +985,7 @@
     </div>
   </header>
 
-  <!-- SECCIÓN DE TU JUEGO WEB (SUBE EL ARCHIVO COMO juego-escobar.html) -->
+  <!-- SECCIÓN DE TU JUEGO WEB -->
   <section class="my-game-section">
     <div class="my-game-header">
       <div style="flex: 1 1 320px;">
@@ -1015,7 +997,6 @@
         <div class="badges" style="margin-bottom: 0;">
           <span class="badge">Creador: Escobar</span>
           <span class="badge door">Navegador / HTML5</span>
-          <span class="badge sewer" id="gameStatusBadge">● Archivo: juego-escobar.html</span>
         </div>
       </div>
 
@@ -1023,10 +1004,6 @@
         <button type="button" class="fullscreen-btn" onclick="pantallaCompletaJuego()">
           ⛶ Pantalla Completa
         </button>
-        <label class="upload-game-btn">
-          📤 Probar otro .html (Upload)
-          <input type="file" accept=".html,.htm" hidden onchange="cargarJuegoNavegador(this)" />
-        </label>
       </div>
     </div>
 
@@ -1205,7 +1182,7 @@
   </footer>
 
   <script>
-    /* --- JUEGO WEB: PANTALLA COMPLETA Y UPLOAD --- */
+    /* --- JUEGO WEB: PANTALLA COMPLETA --- */
     function pantallaCompletaJuego() {
       const iframe = document.getElementById('gameIframe');
       if (iframe.requestFullscreen) {
@@ -1213,16 +1190,6 @@
       } else if (iframe.webkitRequestFullscreen) {
         iframe.webkitRequestFullscreen();
       }
-    }
-
-    function cargarJuegoNavegador(input) {
-      const archivo = input.files[0];
-      if (!archivo) return;
-
-      const urlJuego = URL.createObjectURL(archivo);
-      document.getElementById('gameIframe').src = urlJuego;
-      document.getElementById('gameTitleDisplay').textContent = archivo.name.replace(/\.[^/.]+$/, '');
-      document.getElementById('gameStatusBadge').textContent = '● Archivo local cargado: ' + archivo.name;
     }
 
     /* --- SISTEMA DE INICIO DE SESIÓN Y USUARIOS CONECTADOS --- */
