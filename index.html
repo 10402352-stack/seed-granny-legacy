@@ -482,12 +482,16 @@
     .video-caption {
       font-family: 'Courier New', Courier, monospace;
       font-size: 0.75rem;
-      color: #81c784;
+      color: #ff7b7b;
       background: #0c0c12;
       padding: 0.35rem 0.65rem;
       border-top: 1px solid #242430;
       text-align: center;
       letter-spacing: 0.5px;
+    }
+
+    .sewer-card .video-caption {
+      color: #81c784;
     }
 
     .copy-btn {
@@ -575,7 +579,7 @@
 
   <main class="grid" id="seedGrid">
 
-    <!-- TARJETA 1: Escape por las alcantarillas (Seed 67477753 - V 1.8) con Video -->
+    <!-- TARJETA 1: Escape por las alcantarillas (Seed 67477753 - V 1.8) -->
     <article class="card sewer-card" data-category="alcantarillas">
       <div>
         <div class="card-header">
@@ -596,7 +600,7 @@
           <div class="seed-version">Versión: <strong>1.8</strong></div>
         </div>
 
-        <!-- Reproductor de video (subir como alcantarillas.mp4 a GitHub) -->
+        <!-- Video 1: alcantarillas.mp4 (ya subido) -->
         <div class="video-wrapper">
           <video controls preload="metadata" playsinline>
             <source src="alcantarillas.mp4" type="video/mp4" />
@@ -629,6 +633,16 @@
           </div>
           <div class="seed-version">Versión: <strong>1.0</strong></div>
         </div>
+
+        <!-- Video 2: subir como puerta.mp4 a GitHub -->
+        <div class="video-wrapper">
+          <video controls preload="metadata" playsinline>
+            <source src="puerta.mp4" type="video/mp4" />
+            Tu navegador no soporta la reproducción de video.
+          </video>
+          <div class="video-caption">▶ Gameplay Completo • Preset 4</div>
+        </div>
+
         <p class="desc">Configuración clásica de la versión 1.0 ideal para escapar por la puerta principal.</p>
       </div>
     </article>
@@ -653,6 +667,16 @@
           </div>
           <div class="seed-version">Versión: <strong>1.8</strong></div>
         </div>
+
+        <!-- Video 3: subir como rapida.mp4 a GitHub -->
+        <div class="video-wrapper">
+          <video controls preload="metadata" playsinline>
+            <source src="rapida.mp4" type="video/mp4" />
+            Tu navegador no soporta la reproducción de video.
+          </video>
+          <div class="video-caption">▶ Gameplay Completo • Seed 952453979</div>
+        </div>
+
         <p class="desc">Semilla optimizada de la versión 1.8 para lograr el escape más veloz por la puerta principal.</p>
       </div>
     </article>
