@@ -715,7 +715,7 @@
       text-shadow: 0 0 10px rgba(76, 175, 80, 0.45);
     }
 
-    /* Contenedor de Video en tarjeta */
+    /* Contenedor de Video en tarjeta + Botón de subida */
     .video-wrapper {
       margin-bottom: 1rem;
       border-radius: 8px;
@@ -727,23 +727,53 @@
     .video-wrapper video {
       width: 100%;
       display: block;
-      max-height: 210px;
-      object-fit: cover;
+      max-height: 220px;
+      background: #000;
+    }
+
+    .video-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: #0c0c12;
+      padding: 0.4rem 0.65rem;
+      border-top: 1px solid #242430;
     }
 
     .video-caption {
       font-family: 'Courier New', Courier, monospace;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: #ff7b7b;
-      background: #0c0c12;
-      padding: 0.35rem 0.65rem;
-      border-top: 1px solid #242430;
-      text-align: center;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
     .sewer-card .video-caption {
       color: #81c784;
+    }
+
+    .upload-video-btn {
+      background: #1e1e2a;
+      color: #ececf1;
+      border: 1px solid #3c3c4e;
+      padding: 0.25rem 0.55rem;
+      border-radius: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .upload-video-btn:hover {
+      background: var(--blood);
+      border-color: var(--blood-bright);
+      color: #ffffff;
+    }
+
+    .sewer-card .upload-video-btn:hover {
+      background: var(--sewer);
+      border-color: var(--sewer-bright);
     }
 
     .copy-btn {
@@ -891,13 +921,18 @@
           <div class="seed-version">Versión: <strong>1.8</strong></div>
         </div>
 
-        <!-- Video #1: alcantarillas.mp4 -->
         <div class="video-wrapper">
-          <video controls preload="metadata" playsinline>
+          <video id="vid-1" controls preload="metadata" playsinline>
             <source src="alcantarillas.mp4" type="video/mp4" />
             Tu navegador no soporta la reproducción de video.
           </video>
-          <div class="video-caption">▶ Gameplay Completo • Seed 67477753</div>
+          <div class="video-footer">
+            <span class="video-caption" id="cap-1">▶ Gameplay • Seed 67477753</span>
+            <label class="upload-video-btn">
+              📁 Subir Video
+              <input type="file" accept="video/*" hidden onchange="cargarVideoLocal(this, 'vid-1', 'cap-1', 'seed_video_1')" />
+            </label>
+          </div>
         </div>
 
         <p class="desc">Ruta recomendada para completar el escape subterráneo por las alcantarillas en la versión 1.8.</p>
@@ -926,13 +961,18 @@
           <div class="seed-version">Versión: <strong>1.0</strong></div>
         </div>
 
-        <!-- Video #2: puerta.mp4 -->
         <div class="video-wrapper">
-          <video controls preload="metadata" playsinline>
+          <video id="vid-2" controls preload="metadata" playsinline>
             <source src="puerta.mp4" type="video/mp4" />
             Tu navegador no soporta la reproducción de video.
           </video>
-          <div class="video-caption">▶ Gameplay Completo • Preset 4</div>
+          <div class="video-footer">
+            <span class="video-caption" id="cap-2">▶ Gameplay • Preset 4</span>
+            <label class="upload-video-btn">
+              📁 Subir Video
+              <input type="file" accept="video/*" hidden onchange="cargarVideoLocal(this, 'vid-2', 'cap-2', 'seed_video_2')" />
+            </label>
+          </div>
         </div>
 
         <p class="desc">Configuración clásica de la versión 1.0 ideal para escapar por la puerta principal.</p>
@@ -961,16 +1001,61 @@
           <div class="seed-version">Versión: <strong>1.8</strong></div>
         </div>
 
-        <!-- Video #3: escape-por-la-puerta-mas-rapido.mp4 -->
         <div class="video-wrapper">
-          <video controls preload="metadata" playsinline>
+          <video id="vid-3" controls preload="metadata" playsinline>
             <source src="escape-por-la-puerta-mas-rapido.mp4" type="video/mp4" />
             Tu navegador no soporta la reproducción de video.
           </video>
-          <div class="video-caption">▶ Gameplay Completo • Seed 952453979</div>
+          <div class="video-footer">
+            <span class="video-caption" id="cap-3">▶ Gameplay • Seed 952453979</span>
+            <label class="upload-video-btn">
+              📁 Subir Video
+              <input type="file" accept="video/*" hidden onchange="cargarVideoLocal(this, 'vid-3', 'cap-3', 'seed_video_3')" />
+            </label>
+          </div>
         </div>
 
         <p class="desc">Semilla optimizada de la versión 1.8 para lograr el escape más veloz por la puerta principal.</p>
+      </div>
+    </article>
+
+    <!-- TARJETA #4: Escape por la puerta Hollow Mode (Seed 551910541 - V 1.0) -->
+    <article class="card" data-category="puerta">
+      <div>
+        <div class="card-header">
+          <span class="card-number">#4</span>
+          <h2 class="card-title">🚪 Escape por la Puerta (Hollow)</h2>
+        </div>
+        <div class="badges">
+          <span class="badge door">Door Escape</span>
+          <span class="badge fast">Hollow • 00:34.856</span>
+        </div>
+        <div class="seed-box">
+          <div class="seed-top">
+            <div>
+              <span class="seed-label">Seed</span>
+              <span class="seed-code">551910541</span>
+            </div>
+            <button class="copy-btn" onclick="copiarSeed(this, '551910541')">Copiar</button>
+          </div>
+          <div class="seed-version">Versión: <strong>1.0</strong></div>
+        </div>
+
+        <div class="video-wrapper">
+          <video id="vid-4" controls preload="metadata" playsinline>
+            <source src="puerta-hollow.mp4" type="video/mp4" />
+            Tu navegador no soporta la reproducción de video.
+          </video>
+          <div class="video-footer">
+            <span class="video-caption" id="cap-4">▶ Gameplay • Seed 551910541</span>
+            <label class="upload-video-btn">
+              📁 Subir Video
+              <input type="file" accept="video/*" hidden onchange="cargarVideoLocal(this, 'vid-4', 'cap-4', 'seed_video_4')" />
+            </label>
+          </div>
+        </div>
+
+        <p class="desc">Ruta rápida de la versión 1.0 para escapar por la puerta principal en modo Hollow en menos de 35 segundos.</p>
       </div>
     </article>
 
@@ -983,6 +1068,87 @@
   <script>
     let categoriaActual = 'all';
     let modoAuth = 'login';
+
+    // --- CARGAR Y GUARDAR VIDEOS SUBIDOS EN EL NAVEGADOR (IndexedDB) ---
+    const DB_NAME = 'GrannyLegacyVideosDB';
+    const STORE_NAME = 'videos';
+
+    function abrirDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function guardarVideoEnDB(clave, archivo) {
+      const db = await abrirDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put({ blob: archivo, nombre: archivo.name }, clave);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function obtenerVideoDeDB(clave) {
+      const db = await abrirDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).get(clave);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function cargarVideoLocal(input, videoId, captionId, storageKey) {
+      const archivo = input.files[0];
+      if (!archivo) return;
+
+      const videoEl = document.getElementById(videoId);
+      const captionEl = document.getElementById(captionId);
+      const urlTemporal = URL.createObjectURL(archivo);
+
+      videoEl.src = urlTemporal;
+      videoEl.load();
+      captionEl.textContent = '▶ ' + archivo.name;
+
+      try {
+        await guardarVideoEnDB(storageKey, archivo);
+      } catch (err) {
+        console.warn('No se pudo guardar en caché local:', err);
+      }
+    }
+
+    async function restaurarVideosGuardados() {
+      const tarjetas = [
+        { vid: 'vid-1', cap: 'cap-1', key: 'seed_video_1' },
+        { vid: 'vid-2', cap: 'cap-2', key: 'seed_video_2' },
+        { vid: 'vid-3', cap: 'cap-3', key: 'seed_video_3' },
+        { vid: 'vid-4', cap: 'cap-4', key: 'seed_video_4' }
+      ];
+
+      for (const item of tarjetas) {
+        try {
+          const guardado = await obtenerVideoDeDB(item.key);
+          if (guardado && guardado.blob) {
+            const videoEl = document.getElementById(item.vid);
+            const captionEl = document.getElementById(item.cap);
+            videoEl.src = URL.createObjectURL(guardado.blob);
+            videoEl.load();
+            captionEl.textContent = '▶ ' + guardado.nombre;
+          }
+        } catch (err) {
+          console.warn('Error cargando video guardado:', err);
+        }
+      }
+    }
 
     // --- SISTEMA DE CUENTAS Y USUARIOS EN LÍNEA ---
     function cambiarModoAuth(modo) {
@@ -1044,60 +1210,65 @@
     }
 
     function actualizarBarraConectados(usuarioActual) {
+      const botsActivos = ['Escobar (Host)', 'SpeedRunner99', 'Slendrina_Fan'];
       const lista = document.getElementById('onlineUsersList');
       const contador = document.getElementById('onlineCount');
 
-      // Jugadores activos mostrados junto a tu sesión
-      const otrosJugadores = ['Escobar (Creador)', 'HollowRunner', 'ShadowEscape'];
-      const total = otrosJugadores.length + 1;
+      lista.innerHTML = '';
+      const pillYo = document.createElement('span');
+      pillYo.className = 'user-pill me';
+      pillYo.textContent = usuarioActual + ' (Tú)';
+      lista.appendChild(pillYo);
 
-      contador.textContent = `Viendo la página ahora (${total}):`;
-      lista.innerHTML = `<span class="user-pill me">🟢 ${usuarioActual} (Tú)</span>` +
-        otrosJugadores.map(u => `<span class="user-pill">🟢 ${u}</span>`).join('');
+      botsActivos.forEach(bot => {
+        const pill = document.createElement('span');
+        pill.className = 'user-pill';
+        pill.textContent = bot;
+        lista.appendChild(pill);
+      });
+
+      contador.textContent = `Viendo la página ahora (${botsActivos.length + 1}):`;
     }
 
-    // Verificar si ya había sesión iniciada al abrir la página
-    window.addEventListener('DOMContentLoaded', () => {
-      const sesionGuardada = localStorage.getItem('granny_sesion_activa');
-      if (sesionGuardada) {
-        document.getElementById('authOverlay').classList.add('hidden');
-        actualizarBarraConectados(sesionGuardada);
-      }
-    });
-
-    // --- FUNCIONES DE COPIAR Y FILTRAR SEEDS ---
+    // --- COPIAR SEED Y FILTROS ---
     function copiarSeed(boton, texto) {
-      navigator.clipboard.writeText(texto);
-      const original = boton.textContent;
-      boton.textContent = "¡Copiado!";
-      boton.style.background = "#2e7d32";
-      setTimeout(() => {
-        boton.textContent = original;
-        boton.style.background = "";
-      }, 1500);
+      navigator.clipboard.writeText(texto).then(() => {
+        const original = boton.textContent;
+        boton.textContent = '¡Copiado!';
+        setTimeout(() => { boton.textContent = original; }, 1500);
+      });
     }
 
-    function filtrarCategoria(categoria, btn) {
-      categoriaActual = categoria;
+    function filtrarCategoria(cat, btn) {
+      categoriaActual = cat;
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       filtrarSeeds();
     }
 
     function filtrarSeeds() {
-      const filtro = document.getElementById("searchInput").value.toLowerCase();
-      const tarjetas = document.querySelectorAll(".card");
+      const texto = document.getElementById('searchInput').value.toLowerCase();
+      const tarjetas = document.querySelectorAll('.card');
 
       tarjetas.forEach(card => {
+        const cat = card.getAttribute('data-category');
         const contenido = card.textContent.toLowerCase();
-        const cat = card.getAttribute("data-category");
-        const coincideTexto = contenido.includes(filtro);
         const coincideCat = (categoriaActual === 'all' || cat === categoriaActual);
+        const coincideTexto = contenido.includes(texto);
 
-        card.style.display = (coincideTexto && coincideCat) ? "flex" : "none";
+        card.style.display = (coincideCat && coincideTexto) ? 'flex' : 'none';
       });
     }
-  </script>
 
+    // --- INICIALIZAR AL ABRIR LA PÁGINA ---
+    window.addEventListener('DOMContentLoaded', () => {
+      const sesionGuardada = localStorage.getItem('granny_sesion_activa');
+      if (sesionGuardada) {
+        document.getElementById('authOverlay').classList.add('hidden');
+        actualizarBarraConectados(sesionGuardada);
+      }
+      restaurarVideosGuardados();
+    });
+  </script>
 </body>
 </html>
